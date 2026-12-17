@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c7pduugic6wrf"]
+
+[ext_resource type="Script" uid="uid://c1bcxdt5yj37m" path="res://bird.gd" id="1_cchwj"]
+[ext_resource type="Texture2D" uid="uid://b5g8xd70p78ai" path="res://res/bird1.png" id="2_6ljjq"]
+[ext_resource type="Texture2D" uid="uid://s1flx8onkece" path="res://res/bird2.png" id="3_axl6x"]
+[ext_resource type="Texture2D" uid="uid://bcaej87hif5pm" path="res://res/bird3.png" id="4_yr30m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pa5jh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6ljjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_axl6x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yr30m")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e0mh5"]
+radius = 27.0
+height = 54.0
+
+[node name="bird" type="CharacterBody2D" unique_id=1785849737]
+position = Vector2(26, 21)
+script = ExtResource("1_cchwj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=905168782]
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_pa5jh")
+animation = &"flying"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1926052085]
+shape = SubResource("CapsuleShape2D_e0mh5")
